@@ -305,3 +305,4 @@ Este sitio fue creado como template moderno para CM Ecohouse.
 
 **Creado**: Marzo 2026
 **Versión**: 1.0
+# CMEcoHouse
