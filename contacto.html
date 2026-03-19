@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - CM Ecohouse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui'],
+                    },
+                    colors: {
+                        'eco-dark': '#111827',
+                        'eco-green': '#1DB854',
+                        'eco-gray': '#F9FAFB',
+                        'eco-border': '#E5E7EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; border-radius: 0 !important; }
+        body { font-family: 'Plus Jakarta Sans', system-ui; background: '#FFFFFF'; color: '#111827'; overflow-x: hidden; }
+        
+        /* Refined Typography */
+        .h1-refined { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+        .h2-refined { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; text-transform: none; }
+        
+        /* Elegant Buttons */
+        .btn-elegant {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            background: #111827;
+            color: #fff;
+            border: 1px solid #111827;
+        }
+        .btn-elegant:hover {
+            background: #fff;
+            color: #111827;
+        }
+        .btn-elegant-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            background: transparent;
+            color: #111827;
+            border: 1px solid #E5E7EB;
+        }
+        .btn-elegant-outline:hover {
+            border-color: #111827;
+        }
+
+        /* Clean Layouts */
+        .border-subtle { border-color: #E5E7EB; }
+        ::selection { background-color: #1DB854; color: #ffffff; }
+
+        /* Subtle interactions */
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+
+        /* Sleek Forms */
+        .input-elegant {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 0.875rem;
+            color: #111827;
+            background-color: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+        .input-elegant:focus {
+            outline: none;
+            border-color: #1DB854;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 1px #1DB854;
+        }
+        .input-elegant::placeholder {
+            color: #9CA3AF;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-eco-border">
+        <div class="max-w-7xl mx-auto px-8 h-24 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-leaf text-eco-green text-xl"></i>
+                <span class="font-semibold text-lg tracking-wide text-eco-dark">CM Ecohouse</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Inicio</a>
+                <a href="proyectos.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Proyectos</a>
+                <a href="planos.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Planos</a>
+                <a href="steel-framing.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Steel Framing</a>
+                <a href="contacto.html" class="text-xs uppercase tracking-widest font-medium text-eco-dark border-b border-eco-dark pb-1 text-eco-dark">Contacto</a>
+            </div>
+
+            <button class="md:hidden text-eco-dark" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-eco-border p-6">
+            <div class="flex flex-col space-y-6">
+                <a href="index.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Inicio</a>
+                <a href="proyectos.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Proyectos</a>
+                <a href="planos.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Planos</a>
+                <a href="steel-framing.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Steel Framing</a>
+                <a href="contacto.html" class="text-sm uppercase tracking-widest font-medium text-eco-dark">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/5491234567890" target="_blank" class="fixed bottom-8 right-8 w-14 h-14 bg-eco-green text-white flex items-center justify-center hover:bg-eco-dark transition-colors z-40 shadow-lg">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="min-h-[80vh] pt-24 flex flex-col xl:flex-row bg-white relative border-b border-eco-border">
+        <div class="absolute inset-0 z-0 bg-eco-gray w-full xl:w-2/3"></div>
+        <div class="max-w-7xl mx-auto w-full flex flex-col xl:flex-row relative z-10">
+            <div class="w-full xl:w-1/2 flex flex-col justify-center py-20 px-8">
+                <span class="block text-eco-green text-xs font-semibold uppercase tracking-widest mb-6">Estudio de Arquitectura</span>
+                <h1 class="h1-refined text-eco-dark mb-8">
+                    Ponte en <br>Contacto
+                </h1>
+                <p class="text-lg text-gray-500 font-light leading-relaxed mb-12 max-w-md">
+                    Estamos aquí para ayudarte a materializar tu proyecto con precisión arquitectónica y viabilidad sustentable.
+                </p>
+                <div>
+                    <a href="#contacto-info" class="btn-elegant">Enviar Mensaje</a>
+                </div>
+            </div>
+            <div class="w-full xl:w-1/2 flex items-center justify-center p-8 lg:p-16">
+                <div class="w-full h-[40vh] xl:h-[60vh] relative shadow-2xl shadow-black/5 bg-white p-4">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&fit=crop" alt="Oficina de Contacto" class="w-full h-full object-cover filter grayscale opacity-90 transition-opacity duration-1000" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Form Section -->
+    <section class="py-32 px-8 bg-white border-b border-eco-border">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20">
+            
+            <!-- Contact Information -->
+            <div class="w-full lg:w-1/3">
+                <h2 class="text-2xl font-medium text-eco-dark mb-12">Información y Sedes</h2>
+                
+                <div class="space-y-12">
+                    <div class="flex items-start gap-6 group cursor-default">
+                        <div class="w-12 h-12 bg-eco-gray flex items-center justify-center text-eco-green group-hover:bg-eco-green group-hover:text-white transition-colors">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-widest font-semibold text-gray-400 mb-2">Estudio Central</h3>
+                            <p class="text-eco-dark font-medium text-lg">Buenos Aires, Argentina</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-6 group cursor-default">
+                        <div class="w-12 h-12 bg-eco-gray flex items-center justify-center text-eco-green group-hover:bg-eco-green group-hover:text-white transition-colors">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-widest font-semibold text-gray-400 mb-2">Teléfono</h3>
+                            <p class="text-eco-dark font-medium text-lg">+54 9 1234-5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-6 group cursor-default">
+                        <div class="w-12 h-12 bg-eco-gray flex items-center justify-center text-eco-green group-hover:bg-eco-green group-hover:text-white transition-colors">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-widest font-semibold text-gray-400 mb-2">Comercial</h3>
+                            <p class="text-eco-dark font-medium text-lg">info@cmecohouse.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-6 group cursor-default">
+                        <div class="w-12 h-12 bg-eco-gray flex items-center justify-center text-eco-green group-hover:bg-eco-green group-hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs uppercase tracking-widest font-semibold text-gray-400 mb-2">Redes</h3>
+                            <p class="text-eco-dark font-medium text-lg">@cm.ecohouse</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="w-full lg:w-2/3 lg:pl-12 lg:border-l border-eco-border">
+                <h2 class="text-2xl font-medium text-eco-dark mb-12">Consulta Directa</h2>
+                
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Nombre Completo</label>
+                            <input type="text" name="name" required class="input-elegant" placeholder="Ej: Juan Pérez">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Email</label>
+                            <input type="email" name="email" required class="input-elegant" placeholder="correo@ejemplo.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Teléfono</label>
+                            <input type="tel" name="phone" class="input-elegant" placeholder="+54 9 1234-5678">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Asunto</label>
+                            <select name="subject" required class="input-elegant cursor-pointer text-gray-500">
+                                <option value="" disabled selected>Selecciona un área de interés</option>
+                                <option value="proyecto">Nuevo Proyecto Arquitectónico</option>
+                                <option value="planos">Desarrollo de Planos</option>
+                                <option value="steelframing">Construcción Steel Framing</option>
+                                <option value="consulta">Consulta General</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3">Mensaje</label>
+                        <textarea name="message" required rows="5" class="input-elegant resize-y" placeholder="Cuéntanos brevemente sobre tu idea o terreno..."></textarea>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="btn-elegant w-full md:w-auto">
+                            Enviar Consulta <i class="fas fa-arrow-right ml-2 opacity-70"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Map & Hours Section -->
+    <section class="flex flex-col lg:flex-row bg-white">
+        <!-- Horarios -->
+        <div class="w-full lg:w-1/3 p-12 lg:p-24 flex flex-col justify-center bg-eco-dark text-white">
+            <h2 class="text-3xl font-medium mb-12">Horarios</h2>
+            
+            <div class="space-y-8">
+                <div class="flex justify-between items-end border-b border-gray-800 pb-4 group">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 group-hover:text-eco-green transition-colors">Lunes - Viernes</p>
+                    <p class="text-xl font-medium">09:00 - 18:00</p>
+                </div>
+                <div class="flex justify-between items-end border-b border-gray-800 pb-4 group">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 group-hover:text-eco-green transition-colors">Sábados</p>
+                    <p class="text-xl font-medium">10:00 - 14:00</p>
+                </div>
+                <div class="flex justify-between items-end pb-4">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">Domingos</p>
+                    <p class="text-xl font-medium text-gray-600">Cerrado</p>
+                </div>
+                <div class="pt-8">
+                    <p class="text-sm font-light text-gray-400 leading-relaxed">
+                        Contamos con guardia activa 24/7 para seguimiento y coordinación de obras en etapa de ejecución activa.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="w-full lg:w-2/3 h-[500px] lg:h-auto relative bg-eco-border">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.8275506968097!2d-58.4515!3d-34.7465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a335c5d5d5d5d5%3A0x1234567890!2sBuenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sar!4v1234567890" class="absolute inset-0 w-full h-full filter grayscale hover:grayscale-0 transition-all duration-1000" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white text-eco-dark py-24 px-8 border-t border-eco-border">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
+            <div class="md:col-span-5 lg:col-span-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-leaf text-eco-green text-xl"></i>
+                    <span class="font-semibold text-lg tracking-wide uppercase">CM Ecohouse</span>
+                </div>
+                <p class="text-gray-500 font-light text-sm leading-relaxed max-w-sm mb-8">Arquitectura contemporánea y construcción de alta precisión operativa.</p>
+                <div class="flex gap-4">
+                    <a href="https://instagram.com/cm.ecohouse" class="text-gray-400 hover:text-eco-dark transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-eco-dark transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-3 lg:col-span-3">
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest text-eco-dark opacity-50">Explorar</h4>
+                <div class="space-y-4">
+                    <a href="index.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Inicio</a>
+                    <a href="proyectos.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Proyectos</a>
+                    <a href="planos.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Planos</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-3">
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest text-eco-dark opacity-50">Servicios</h4>
+                <div class="space-y-4">
+                    <a href="steel-framing.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Steel Framing</a>
+                    <a href="contacto.html" class="block font-medium text-eco-dark text-sm">Contacto</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-eco-border flex flex-col md:flex-row justify-between items-center text-xs font-medium text-gray-400">
+            <p>&copy; 2026 CM Ecohouse.</p>
+            <p class="mt-4 md:mt-0">Estudio de Arquitectura.</p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: this.name.value,
+                email: this.email.value,
+                phone: this.phone.value,
+                subject: this.subject.value,
+                message: this.message.value
+            };
+
+            console.log('Formulario enviado:', formData);
+            alert('Cita registrada. Nuestro equipo se comunicará contigo.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

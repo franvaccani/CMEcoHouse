@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CM Ecohouse - Estudio de Arquitectura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui'],
+                    },
+                    colors: {
+                        'eco-dark': '#111827',
+                        'eco-green': '#1DB854',
+                        'eco-gray': '#F9FAFB',
+                        'eco-border': '#E5E7EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; border-radius: 0 !important; }
+        body { font-family: 'Plus Jakarta Sans', system-ui; background: '#FFFFFF'; color: '#111827'; overflow-x: hidden; }
+        
+        /* Refined Typography */
+        .h1-refined { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+        .h2-refined { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; text-transform: none; }
+        
+        /* Elegant Buttons */
+        .btn-elegant {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            background: #111827;
+            color: #fff;
+            border: 1px solid #111827;
+        }
+        .btn-elegant:hover {
+            background: #fff;
+            color: #111827;
+        }
+        .btn-elegant-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            background: transparent;
+            color: #111827;
+            border: 1px solid #E5E7EB;
+        }
+        .btn-elegant-outline:hover {
+            border-color: #111827;
+        }
+
+        /* Clean Layouts */
+        .border-subtle { border-color: #E5E7EB; }
+        
+        .grid-lines > *:not(:last-child) { border-bottom: 1px solid #E5E7EB; }
+        @media (min-width: 768px) {
+            .grid-lines-md > *:not(:last-child) { border-bottom: none; border-right: 1px solid #E5E7EB; }
+        }
+        ::selection { background-color: #1DB854; color: #ffffff; }
+
+        /* Subtle interactions */
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-eco-border">
+        <div class="max-w-7xl mx-auto px-8 h-24 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-leaf text-eco-green text-xl"></i>
+                <span class="font-semibold text-lg tracking-wide text-eco-dark">CM Ecohouse</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-xs uppercase tracking-widest font-medium text-eco-dark">Inicio</a>
+                <a href="proyectos.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Proyectos</a>
+                <a href="planos.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Planos</a>
+                <a href="steel-framing.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Steel Framing</a>
+                <a href="contacto.html" class="text-xs uppercase tracking-widest font-medium text-eco-dark border-b border-eco-dark pb-1 hover:text-eco-green hover:border-eco-green transition-colors">Contacto</a>
+            </div>
+
+            <button class="md:hidden text-eco-dark" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-eco-border p-6">
+            <div class="flex flex-col space-y-6">
+                <a href="index.html" class="text-sm uppercase tracking-widest font-medium text-eco-dark">Inicio</a>
+                <a href="proyectos.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Proyectos</a>
+                <a href="planos.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Planos</a>
+                <a href="steel-framing.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Steel Framing</a>
+                <a href="contacto.html" class="text-sm uppercase tracking-widest font-medium text-eco-dark">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/5491234567890" target="_blank" class="fixed bottom-8 right-8 w-14 h-14 bg-eco-green text-white flex items-center justify-center hover:bg-eco-dark transition-colors z-40 shadow-lg">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex flex-col xl:flex-row bg-white">
+        <div class="w-full xl:w-1/2 flex items-center p-8 md:p-16 lg:px-24">
+            <div class="max-w-xl">
+                <span class="block text-eco-green text-xs font-semibold uppercase tracking-[0.2em] mb-6">Estudio de Arquitectura</span>
+                <h1 class="h1-refined text-eco-dark mb-8">
+                    Diseño que <br>transforma entornos.
+                </h1>
+                <p class="text-lg text-gray-500 font-light leading-relaxed mb-12 max-w-md">
+                    Arquitectura contemporánea y sostenible. Creamos espacios que reflejan funcionalidad, pureza y respeto por el medio ambiente.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="proyectos.html" class="btn-elegant">Ver Proyectos</a>
+                    <a href="contacto.html" class="btn-elegant-outline">Contactar</a>
+                </div>
+            </div>
+        </div>
+        <div class="w-full xl:w-1/2 min-h-[60vh] xl:min-h-auto relative">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&h=2000&fit=crop" alt="Arquitectura Moderna" class="absolute inset-0 w-full h-full object-cover grayscale opacity-90 transition-opacity duration-1000" loading="lazy">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="bg-white border-t border-eco-border border-b border-eco-border">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 grid-lines md:grid-lines-md">
+            <!-- Service 1 -->
+            <a href="proyectos.html" class="group p-12 hover:bg-eco-gray transition-colors cursor-pointer flex flex-col aspect-square md:aspect-auto lg:aspect-square">
+                <i class="fas fa-cube text-eco-green text-2xl mb-12 opacity-80 group-hover:opacity-100 transition-opacity"></i>
+                <div class="mt-auto">
+                    <h3 class="text-xl font-medium tracking-wide mb-3 text-eco-dark group-hover:text-eco-green transition-colors">Proyectos</h3>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed">Arquitectura residencial y comercial de alta precisión.</p>
+                </div>
+            </a>
+
+            <!-- Service 2 -->
+            <a href="planos.html" class="group p-12 hover:bg-eco-gray transition-colors cursor-pointer flex flex-col aspect-square md:aspect-auto lg:aspect-square">
+                <i class="fas fa-ruler text-eco-green text-2xl mb-12 opacity-80 group-hover:opacity-100 transition-opacity"></i>
+                <div class="mt-auto">
+                    <h3 class="text-xl font-medium tracking-wide mb-3 text-eco-dark group-hover:text-eco-green transition-colors">Planos</h3>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed">Documentación técnica rigurosa para ejecución.</p>
+                </div>
+            </a>
+
+            <!-- Service 3 -->
+            <a href="steel-framing.html" class="group p-12 hover:bg-eco-gray transition-colors cursor-pointer flex flex-col aspect-square md:aspect-auto lg:aspect-square md:border-t-0 border-eco-border">
+                <i class="fas fa-hammer text-eco-green text-2xl mb-12 opacity-80 group-hover:opacity-100 transition-opacity"></i>
+                <div class="mt-auto">
+                    <h3 class="text-xl font-medium tracking-wide mb-3 text-eco-dark group-hover:text-eco-green transition-colors">Steel Framing</h3>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed">Construcción estructural ágil, limpia y eficiente.</p>
+                </div>
+            </a>
+
+            <!-- Service 4 -->
+            <a href="contacto.html" class="group p-12 bg-eco-gray hover:bg-eco-dark transition-colors cursor-pointer flex flex-col aspect-square md:aspect-auto lg:aspect-square">
+                <i class="fas fa-envelope text-eco-dark group-hover:text-white text-2xl mb-12 transition-colors"></i>
+                <div class="mt-auto">
+                    <h3 class="text-xl font-medium tracking-wide mb-3 text-eco-dark group-hover:text-white transition-colors">Contacto</h3>
+                    <p class="text-gray-500 group-hover:text-gray-400 font-light text-sm leading-relaxed">Iniciemos el diálogo sobre tu próximo proyecto.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="bg-eco-dark text-white py-32">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col lg:flex-row gap-20">
+            <div class="w-full lg:w-1/3">
+                <h2 class="h2-refined mb-6">Enfoque<br><span class="text-eco-green">CM.</span></h2>
+                <p class="text-gray-400 font-light text-lg leading-relaxed border-l border-eco-green pl-6">
+                    Creemos en una arquitectura que equilibral la forma minimalista con la más alta funcionalidad sostenible.
+                </p>
+            </div>
+            
+            <div class="w-full lg:w-2/3 grid sm:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-eco-green text-sm font-semibold tracking-widest mb-4 block">01</span>
+                    <h3 class="text-xl font-medium mb-4">Experiencia</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Más de una década diseñando espacios que priorizan la calidad de habitabilidad y perduran con elegancia a través del tiempo.</p>
+                </div>
+                <div>
+                    <span class="text-eco-green text-sm font-semibold tracking-widest mb-4 block">02</span>
+                    <h3 class="text-xl font-medium mb-4">Sostenibilidad</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Integración de estrategias bioclimáticas pasivas y materiales eficientes para consolidar un bajo impacto ambiental.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Showcase Teaser -->
+    <section class="bg-white py-32 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-end justify-between mb-20 gap-8">
+            <h2 class="h2-refined text-eco-dark max-w-2xl">
+                Obras Destacadas
+            </h2>
+            <a href="proyectos.html" class="text-xs font-semibold uppercase tracking-widest text-eco-dark hover:text-eco-green transition-colors pb-1 border-b border-eco-dark hover:border-eco-green">
+                Ver Portafolio Completo
+            </a>
+        </div>
+        
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+            <!-- Project 1 -->
+            <a href="proyectos.html" class="group block cursor-pointer hover-lift">
+                <div class="overflow-hidden bg-eco-gray aspect-[4/5] relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1000&fit=crop" alt="Proyecto 1" class="w-full h-full object-cover filter grayscale opacity-90 transition-all duration-700">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="text-xl font-medium text-eco-dark mb-1">Residencia V</h4>
+                        <p class="text-gray-500 font-light text-xs uppercase tracking-widest">San Isidro, BA</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Project 2 -->
+            <a href="proyectos.html" class="group block cursor-pointer hover-lift md:mt-24">
+                <div class="overflow-hidden bg-eco-gray aspect-[4/5] relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&fit=crop" alt="Proyecto 2" class="w-full h-full object-cover filter grayscale opacity-90 transition-all duration-700">
+                </div>
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h4 class="text-xl font-medium text-eco-dark mb-1">Espacio Tilos</h4>
+                        <p class="text-gray-500 font-light text-xs uppercase tracking-widest">Pilar Norte</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 px-8 bg-eco-gray border-t border-eco-border border-b border-eco-border text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="h2-refined text-eco-dark mb-8">Pensemos tu espacio.</h2>
+            <p class="text-lg text-gray-500 font-light mb-12">Nuestro estudio está preparado para abordar tu proyecto con el mayor estándar de rigor arquitectónico.</p>
+            <a href="contacto.html" class="btn-elegant">
+                Iniciar Proyecto
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white text-eco-dark py-24 px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
+            <div class="md:col-span-5 lg:col-span-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-leaf text-eco-green text-xl"></i>
+                    <span class="font-semibold text-lg tracking-wide uppercase">CM Ecohouse</span>
+                </div>
+                <p class="text-gray-500 font-light text-sm leading-relaxed max-w-sm mb-8">Arquitectura contemporánea y construcción de alta precisión operativa.</p>
+                <div class="flex gap-4">
+                    <a href="https://instagram.com/cm.ecohouse" class="text-gray-400 hover:text-eco-dark transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-eco-dark transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-3 lg:col-span-3">
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest text-eco-dark opacity-50">Explorar</h4>
+                <div class="space-y-4">
+                    <a href="index.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Inicio</a>
+                    <a href="proyectos.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Proyectos</a>
+                    <a href="planos.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Planos</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-3">
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest text-eco-dark opacity-50">Servicios</h4>
+                <div class="space-y-4">
+                    <a href="steel-framing.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Steel Framing</a>
+                    <a href="contacto.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Contacto</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-eco-border flex flex-col md:flex-row justify-between items-center text-xs font-medium text-gray-400">
+            <p>&copy; 2026 CM Ecohouse.</p>
+            <p class="mt-4 md:mt-0">Estudio de Arquitectura.</p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

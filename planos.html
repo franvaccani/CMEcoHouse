@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos - CM Ecohouse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui'],
+                    },
+                    colors: {
+                        'eco-dark': '#111827',
+                        'eco-green': '#1DB854',
+                        'eco-gray': '#F9FAFB',
+                        'eco-border': '#E5E7EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; border-radius: 0 !important; }
+        body { font-family: 'Plus Jakarta Sans', system-ui; background: '#FFFFFF'; color: '#111827'; overflow-x: hidden; }
+        
+        /* Refined Typography */
+        .h1-refined { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+        .h2-refined { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; text-transform: none; }
+        
+        /* Elegant Buttons */
+        .btn-elegant {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            background: #111827;
+            color: #fff;
+            border: 1px solid #111827;
+        }
+        .btn-elegant:hover {
+            background: #fff;
+            color: #111827;
+        }
+        .btn-elegant-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: all 0.4s ease;
+            background: transparent;
+            color: #111827;
+            border: 1px solid #E5E7EB;
+        }
+        .btn-elegant-outline:hover {
+            border-color: #111827;
+        }
+
+        /* Clean Layouts */
+        .border-subtle { border-color: #E5E7EB; }
+        ::selection { background-color: #1DB854; color: #ffffff; }
+
+        /* Subtle interactions */
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+
+        ul li::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background-color: #1DB854;
+            margin-right: 12px;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-eco-border">
+        <div class="max-w-7xl mx-auto px-8 h-24 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-leaf text-eco-green text-xl"></i>
+                <span class="font-semibold text-lg tracking-wide text-eco-dark">CM Ecohouse</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Inicio</a>
+                <a href="proyectos.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Proyectos</a>
+                <a href="planos.html" class="text-xs uppercase tracking-widest font-medium text-eco-dark border-b border-eco-dark pb-1 text-eco-dark">Planos</a>
+                <a href="steel-framing.html" class="text-xs uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Steel Framing</a>
+                <a href="contacto.html" class="text-xs uppercase tracking-widest font-medium text-eco-dark hover:text-eco-green hover:border-eco-green transition-colors">Contacto</a>
+            </div>
+
+            <button class="md:hidden text-eco-dark" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-eco-border p-6">
+            <div class="flex flex-col space-y-6">
+                <a href="index.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Inicio</a>
+                <a href="proyectos.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Proyectos</a>
+                <a href="planos.html" class="text-sm uppercase tracking-widest font-medium text-eco-dark">Planos</a>
+                <a href="steel-framing.html" class="text-sm uppercase tracking-widest font-medium text-gray-500 hover:text-eco-dark transition-colors">Steel Framing</a>
+                <a href="contacto.html" class="text-sm uppercase tracking-widest font-medium text-eco-dark">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/5491234567890" target="_blank" class="fixed bottom-8 right-8 w-14 h-14 bg-eco-green text-white flex items-center justify-center hover:bg-eco-dark transition-colors z-40 shadow-lg">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex flex-col xl:flex-row bg-white relative">
+        <div class="absolute inset-0 z-0 bg-eco-gray w-full xl:w-2/3"></div>
+        <div class="max-w-7xl mx-auto w-full flex flex-col xl:flex-row relative z-10">
+            <div class="w-full xl:w-1/2 flex flex-col justify-center py-20 px-8">
+                <span class="block text-eco-green text-xs font-semibold uppercase tracking-widest mb-6">Ingeniería Documental</span>
+                <h1 class="h1-refined text-eco-dark mb-8">
+                    Precisión en <br>cada plano.
+                </h1>
+                <p class="text-lg text-gray-500 font-light leading-relaxed mb-12 max-w-md">
+                    Documentación técnica estricta, profesional y al milímetro. El estándar que asegura la materialización impecable de tu obra.
+                </p>
+                <div>
+                    <a href="#servicios" class="btn-elegant">Conocer Servicios</a>
+                </div>
+            </div>
+            <div class="w-full xl:w-1/2 flex items-center justify-center p-8 lg:p-16">
+                <div class="w-full h-[50vh] xl:h-[70vh] relative shadow-2xl shadow-black/5 bg-white p-4">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80" alt="Planos Arquitectónicos" class="w-full h-full object-cover filter grayscale opacity-90 transition-opacity duration-1000" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-32 px-8 bg-white border-t border-eco-border border-b border-eco-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 max-w-2xl">
+                <h2 class="h2-refined text-eco-dark mb-6">Detalle Arquitectónico</h2>
+                <p class="text-gray-500 font-light text-lg leading-relaxed">
+                    Nuestros expedientes abarcan todas las disciplinas necesarias para la completa definición de tu obra, previniendo imprevisiones operativas y presupuestarias.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="p-10 bg-eco-gray hover-lift flex flex-col">
+                    <i class="fas fa-ruler-combined text-eco-green text-3xl mb-8"></i>
+                    <h3 class="text-xl font-medium text-eco-dark mb-4 group-hover:text-eco-green transition-colors">Diseño y Arquitectura</h3>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed mb-6 flex-grow">Aprobación municipal, zonificación paramétrica y detalles espaciales constructivos rigurosos.</p>
+                    <ul class="text-sm font-light text-gray-600 space-y-2">
+                        <li>Plantas Generales</li>
+                        <li>Cortes y Alzados</li>
+                        <li>Planillas Generales</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-10 bg-eco-gray hover-lift flex flex-col">
+                    <i class="fas fa-bolt text-eco-green text-3xl mb-8"></i>
+                    <h3 class="text-xl font-medium text-eco-dark mb-4 group-hover:text-eco-green transition-colors">Ingeniería MEP</h3>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed mb-6 flex-grow">Resolución integral de trazados para fluidos y energía. Cálculos normados.</p>
+                    <ul class="text-sm font-light text-gray-600 space-y-2">
+                        <li>Eléctrica Integral</li>
+                        <li>Sanitaria y Gas</li>
+                        <li>Climatización HVAC</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-10 bg-eco-gray hover-lift flex flex-col">
+                    <i class="fas fa-cube text-eco-green text-3xl mb-8"></i>
+                    <h3 class="text-xl font-medium text-eco-dark mb-4 group-hover:text-eco-green transition-colors">Cómputo & BIM</h3>
+                    <p class="text-gray-500 font-light text-sm leading-relaxed mb-6 flex-grow">Modelado de la edificación y detección visual de interferencias operativas previas a obra.</p>
+                    <ul class="text-sm font-light text-gray-600 space-y-2">
+                        <li>Estructura Portante</li>
+                        <li>Coordinación 3D</li>
+                        <li>Cómputo Métrico</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="p-10 bg-eco-dark text-white hover-lift flex flex-col">
+                    <i class="fas fa-camera text-eco-green text-3xl mb-8"></i>
+                    <h3 class="text-xl font-medium text-white mb-4">Visualización Premium</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed mb-6 flex-grow">CGI fotorrealista. Anticipación estética absoluta de cada rincón arquitectónico.</p>
+                    <ul class="text-sm font-light text-gray-300 space-y-2">
+                        <li>Renders Exteriores</li>
+                        <li>Atmósfera Interior</li>
+                        <li>Video Recorridos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standards Section -->
+    <section class="py-32 px-8 bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16">
+            <div class="w-full md:w-1/3">
+                <i class="fas fa-certificate text-eco-green text-3xl mb-8"></i>
+                <h2 class="h2-refined text-eco-dark mb-6">Normativas & <br>Estándares</h2>
+                <p class="text-gray-500 font-light text-sm leading-relaxed">
+                    Cumplimiento total con código de edificación, parámetros IRAM y metodologías de punta como la ISO 19650 de uso BIM, asegurando excelencia documental.
+                </p>
+            </div>
+            <div class="w-full md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-px bg-eco-border">
+                <div class="p-10 bg-white group hover:bg-eco-gray transition-colors">
+                    <i class="fas fa-book text-eco-green text-xl mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-lg font-medium text-eco-dark mb-3">Normas de Dibujo IRAM</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Planteamientos conformes a los lineamientos de representación universal gráfica para legibilidad absoluta.</p>
+                </div>
+                <div class="p-10 bg-white group hover:bg-eco-gray transition-colors">
+                    <i class="fas fa-project-diagram text-eco-green text-xl mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-lg font-medium text-eco-dark mb-3">Modelado BIM Abierto</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Transmisión de geometría y data mediante uso compartido de formatos de la industria IFC para fácil lectura.</p>
+                </div>
+                <div class="p-10 bg-white group hover:bg-eco-gray transition-colors">
+                    <i class="fas fa-file-signature text-eco-green text-xl mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-lg font-medium text-eco-dark mb-3">Visados y Sellados</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Expedientes depurados, minimizando correcciones en los entes de control y colegios profesionales locales.</p>
+                </div>
+                <div class="p-10 bg-white group hover:bg-eco-gray transition-colors">
+                    <i class="fas fa-balance-scale text-eco-green text-xl mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    <h3 class="text-lg font-medium text-eco-dark mb-3">Auditoría Estructural</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Suscripción de ingenieros civiles idóneos para la matriz de soporte físico tanto en H°A° como metales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32 px-8 bg-eco-gray border-t border-eco-border text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="h2-refined text-eco-dark mb-8">Formaliza tu Proyecto</h2>
+            <p class="text-lg text-gray-500 font-light mb-12">Adquiere un set planimétrico de calidad internacional, listo para ser ejecutado con total garantía estructural.</p>
+            <a href="contacto.html" class="btn-elegant">
+                Solicitar Cotización Técnica
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white text-eco-dark py-24 px-8 border-t border-eco-border">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
+            <div class="md:col-span-5 lg:col-span-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="fas fa-leaf text-eco-green text-xl"></i>
+                    <span class="font-semibold text-lg tracking-wide uppercase">CM Ecohouse</span>
+                </div>
+                <p class="text-gray-500 font-light text-sm leading-relaxed max-w-sm mb-8">Arquitectura contemporánea y construcción de alta precisión operativa.</p>
+                <div class="flex gap-4">
+                    <a href="https://instagram.com/cm.ecohouse" class="text-gray-400 hover:text-eco-dark transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-eco-dark transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-3 lg:col-span-3">
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest text-eco-dark opacity-50">Explorar</h4>
+                <div class="space-y-4">
+                    <a href="index.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Inicio</a>
+                    <a href="proyectos.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Proyectos</a>
+                    <a href="planos.html" class="block font-medium text-eco-dark text-sm">Planos</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-3">
+                <h4 class="font-semibold mb-6 text-xs uppercase tracking-widest text-eco-dark opacity-50">Servicios</h4>
+                <div class="space-y-4">
+                    <a href="steel-framing.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Steel Framing</a>
+                    <a href="contacto.html" class="block font-medium text-gray-500 hover:text-eco-dark transition-colors text-sm">Contacto</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-eco-border flex flex-col md:flex-row justify-between items-center text-xs font-medium text-gray-400">
+            <p>&copy; 2026 CM Ecohouse.</p>
+            <p class="mt-4 md:mt-0">Estudio de Arquitectura.</p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
